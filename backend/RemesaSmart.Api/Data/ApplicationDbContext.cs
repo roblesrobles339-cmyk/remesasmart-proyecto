@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using RemesaSmart.Api.Models;
 
-namespace RemesaSmart.Api.Models
+namespace RemesaSmart.Api.Data
 {
     public class ApplicationDbContext : DbContext
     {
