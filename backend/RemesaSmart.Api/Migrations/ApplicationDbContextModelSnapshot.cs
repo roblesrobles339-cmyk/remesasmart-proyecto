@@ -65,6 +65,33 @@ namespace RemesaSmart.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categorias");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Alimentacion"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Nombre = "Transporte"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Nombre = "Vivienda"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Nombre = "Salud"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Nombre = "Educacion"
+                        });
                 });
 
             modelBuilder.Entity("RemesaSmart.Api.Models.Hogar", b =>

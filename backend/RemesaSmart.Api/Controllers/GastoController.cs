@@ -13,10 +13,10 @@ namespace RemesaSmart.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class GastosControllers : ControllerBase
+public class GastosController : ControllerBase
 {
     private readonly ApplicationDbContext _context;
-    public GastosControllers(ApplicationDbContext context)
+    public GastosController(ApplicationDbContext context)
     {
         _context = context;
     }

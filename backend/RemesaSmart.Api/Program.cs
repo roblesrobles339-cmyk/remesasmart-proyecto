@@ -19,7 +19,7 @@ builder.Services.AddCors(options =>
 // Registro del DbContext para PostgreSQL
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection") ?? 
-    "Server=localhost;Port=5432;Database=remesasmart_db;User Id=postgres;Password=postgres;"));
+    "Server=localhost;Port=5433;Database=remesasmart_db;User Id=postgres;Password=postgres;"));
 
 var app = builder.Build();
 
