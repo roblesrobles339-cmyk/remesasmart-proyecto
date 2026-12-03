@@ -24,12 +24,22 @@ public class GastosController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Gasto>>> GetGastos()
     {
-        return await _context.Gastos.ToListAsync();
+        return await _context.Gastos
+            .Include(g => g.Categoria) // Incluye la categoría relacionada
+            .ToListAsync();
+        
     }
 
     [HttpPost]
 public async Task<ActionResult<Gasto>> CrearGasto(CrearGastoDto dto)
     {
+        var categoriaExiste = await _context.Categorias
+            .AnyAsync(c => c.Id == dto.CategoriaId);
+
+            if (!categoriaExiste)
+        {
+            return BadRequest("La categoria no existe.");
+        }
     var gasto = new Gasto
     {
         Descripcion = dto.Descripcion,
