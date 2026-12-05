@@ -22,34 +22,6 @@ namespace RemesaSmart.Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Gasto", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CategoriaId")
-                        .HasColumnType("integer");
-
-                    b.Property<string>("Descripcion")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("Fecha")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<decimal>("Monto")
-                        .HasColumnType("numeric");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CategoriaId");
-
-                    b.ToTable("Gastos");
-                });
-
             modelBuilder.Entity("RemesaSmart.Api.Models.Categoria", b =>
                 {
                     b.Property<int>("Id")
@@ -92,6 +64,34 @@ namespace RemesaSmart.Api.Migrations
                             Id = 5,
                             Nombre = "Educacion"
                         });
+                });
+
+            modelBuilder.Entity("RemesaSmart.Api.Models.Gasto", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CategoriaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Descripcion")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoriaId");
+
+                    b.ToTable("Gastos");
                 });
 
             modelBuilder.Entity("RemesaSmart.Api.Models.Hogar", b =>
@@ -159,12 +159,13 @@ namespace RemesaSmart.Api.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("HogarId");
+                    b.HasIndex("HogarId")
+                        .IsUnique();
 
                     b.ToTable("Usuarios");
                 });
 
-            modelBuilder.Entity("Gasto", b =>
+            modelBuilder.Entity("RemesaSmart.Api.Models.Gasto", b =>
                 {
                     b.HasOne("RemesaSmart.Api.Models.Categoria", "Categoria")
                         .WithMany("Gastos")
@@ -178,8 +179,8 @@ namespace RemesaSmart.Api.Migrations
             modelBuilder.Entity("RemesaSmart.Api.Models.Usuario", b =>
                 {
                     b.HasOne("RemesaSmart.Api.Models.Hogar", "Hogar")
-                        .WithMany("Usuarios")
-                        .HasForeignKey("HogarId")
+                        .WithOne("Usuario")
+                        .HasForeignKey("RemesaSmart.Api.Models.Usuario", "HogarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -193,7 +194,7 @@ namespace RemesaSmart.Api.Migrations
 
             modelBuilder.Entity("RemesaSmart.Api.Models.Hogar", b =>
                 {
-                    b.Navigation("Usuarios");
+                    b.Navigation("Usuario");
                 });
 #pragma warning restore 612, 618
         }

@@ -17,6 +17,11 @@ namespace RemesaSmart.Api.Data
         {
         base.OnModelCreating(modelBuilder);
 
+        modelBuilder.Entity<Usuario>()
+        .HasOne(u => u.Hogar)
+        .WithOne(h => h.Usuario)
+        .HasForeignKey<Usuario>(u => u.HogarId);
+
     modelBuilder.Entity<Categoria>().HasData(
         new Categoria {Id = 1, Nombre = "Alimentacion"},
         new Categoria {Id = 2, Nombre = "Transporte"},
