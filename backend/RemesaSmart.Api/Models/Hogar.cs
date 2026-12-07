@@ -10,7 +10,7 @@ namespace RemesaSmart.Api.Models
         public string CodigoPostal { get; set; } = string.Empty;
         public string NumeroVivienda { get; set; } = string.Empty;
         public string Calle { get; set; } = string.Empty;
-
+        public ICollection<MiembroHogar> Miembros { get; set; } = new List<MiembroHogar>();
         [JsonIgnore]
         public Usuario? Usuario { get; set; }
     }

@@ -10,6 +10,7 @@ namespace RemesaSmart.Api.Data
 
     public DbSet<Usuario> Usuarios { get; set; }
     public DbSet<Hogar> Hogares { get; set; }
+    public DbSet<MiembroHogar> MiembrosHogar { get; set; }
     public DbSet<Categoria> Categorias { get; set; }
     public DbSet<Gasto> Gastos { get; set; }
 
@@ -21,6 +22,11 @@ namespace RemesaSmart.Api.Data
         .HasOne(u => u.Hogar)
         .WithOne(h => h.Usuario)
         .HasForeignKey<Usuario>(u => u.HogarId);
+
+        modelBuilder.Entity<MiembroHogar>()
+        .HasOne(m => m.Hogar)
+        .WithMany(h => h.Miembros)
+        .HasForeignKey(m => m.HogarId);
 
     modelBuilder.Entity<Categoria>().HasData(
         new Categoria {Id = 1, Nombre = "Alimentacion"},

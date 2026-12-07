@@ -127,6 +127,39 @@ namespace RemesaSmart.Api.Migrations
                     b.ToTable("Hogares");
                 });
 
+            modelBuilder.Entity("RemesaSmart.Api.Models.MiembroHogar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Apellido")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaNacimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("HogarId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Parentesco")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HogarId");
+
+                    b.ToTable("MiembrosHogar");
+                });
+
             modelBuilder.Entity("RemesaSmart.Api.Models.Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -176,6 +209,17 @@ namespace RemesaSmart.Api.Migrations
                     b.Navigation("Categoria");
                 });
 
+            modelBuilder.Entity("RemesaSmart.Api.Models.MiembroHogar", b =>
+                {
+                    b.HasOne("RemesaSmart.Api.Models.Hogar", "Hogar")
+                        .WithMany("Miembros")
+                        .HasForeignKey("HogarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Hogar");
+                });
+
             modelBuilder.Entity("RemesaSmart.Api.Models.Usuario", b =>
                 {
                     b.HasOne("RemesaSmart.Api.Models.Hogar", "Hogar")
@@ -194,6 +238,8 @@ namespace RemesaSmart.Api.Migrations
 
             modelBuilder.Entity("RemesaSmart.Api.Models.Hogar", b =>
                 {
+                    b.Navigation("Miembros");
+
                     b.Navigation("Usuario");
                 });
 #pragma warning restore 612, 618
