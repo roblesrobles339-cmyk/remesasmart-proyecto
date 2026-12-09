@@ -28,6 +28,11 @@ namespace RemesaSmart.Api.Data
         .WithMany(h => h.Miembros)
         .HasForeignKey(m => m.HogarId);
 
+        modelBuilder.Entity<Gasto>()
+        .HasOne(g => g.Hogar)
+        .WithMany()
+        .HasForeignKey(g => g.HogarId);
+
     modelBuilder.Entity<Categoria>().HasData(
         new Categoria {Id = 1, Nombre = "Alimentacion"},
         new Categoria {Id = 2, Nombre = "Transporte"},

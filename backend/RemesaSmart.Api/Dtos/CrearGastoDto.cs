@@ -13,5 +13,8 @@ public class CrearGastoDto
     [Required]
     public int CategoriaId { get; set; }
 
+    [Range(1, int.MaxValue)]
+    public int HogarId { get; set; }
+
     public DateTime Fecha { get; set; }
 }

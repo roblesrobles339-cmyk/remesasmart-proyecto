@@ -84,12 +84,17 @@ namespace RemesaSmart.Api.Migrations
                     b.Property<DateTime>("Fecha")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("HogarId")
+                        .HasColumnType("integer");
+
                     b.Property<decimal>("Monto")
                         .HasColumnType("numeric");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CategoriaId");
+
+                    b.HasIndex("HogarId");
 
                     b.ToTable("Gastos");
                 });
@@ -206,7 +211,15 @@ namespace RemesaSmart.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("RemesaSmart.Api.Models.Hogar", "Hogar")
+                        .WithMany()
+                        .HasForeignKey("HogarId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Categoria");
+
+                    b.Navigation("Hogar");
                 });
 
             modelBuilder.Entity("RemesaSmart.Api.Models.MiembroHogar", b =>
